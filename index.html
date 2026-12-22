@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eden Civilization</title>
+<meta name="description" content="A website and debate forum for Eden Civilization, a vision of living in balance with the Earth. Visitors read the vision, start debates on technology, ecology and morality, and reply by agreeing, challenging or building on an idea. Deep green and gold design.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;600;700&display=swap">
+<style>
+/* layout: centred column, vision first, then the forum as list beside open debate */
+:root{--bg:#f2f5ee;--panel:#fff;--fg:#13271d;--muted:#52665a;--line:#cfdacb;--leaf:#1f6b47;--gold:#8a6412;--on:#fff;
+--display:"Cormorant Garamond",Georgia,serif;--body:Manrope,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#081a13;--panel:#0f2a1f;--fg:#eef3e6;--muted:#a7bbac;--line:#264a39;--leaf:#6fce95;--gold:#e1bd65;--on:#06150f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#081a13;--panel:#0f2a1f;--fg:#eef3e6;--muted:#a7bbac;--line:#264a39;--leaf:#6fce95;--gold:#e1bd65;--on:#06150f;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body)}
+.wrap{max-width:1080px;margin:0 auto;padding-block:24px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.6rem,8vw,5rem);color:var(--gold)}
+h2{font-size:2.2rem;margin-bottom:12px}
+h3{font-size:1.5rem}
+header{text-align:center;display:grid;gap:12px;justify-items:center}
+header img.logo{width:140px;border-radius:50%;aspect-ratio:1;object-fit:cover}
+header p{max-width:60ch;margin:0}
+section{margin-top:56px}
+img.wide{width:100%;border-radius:6px;display:block}
+.pillars,.gallery{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.pillars div{border-top:2px solid var(--gold);padding-top:10px}
+.pillars p{margin:6px 0 0;color:var(--muted)}
+figure{margin:0}figcaption,.small{color:var(--muted);font-size:.85rem}
+.forum{display:grid;gap:24px;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:start}
+@media (max-width:760px){.forum{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;min-width:0}
+input,textarea,select,button{font:inherit;color:inherit}
+input,textarea,select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;margin-top:8px}
+button{cursor:pointer;border:1px solid var(--line);background:transparent;border-radius:20px;padding:6px 14px}
+button.primary{background:var(--leaf);border-color:var(--leaf);color:var(--on);font-weight:700;margin-top:10px}
+button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold);font-weight:700}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.topic{display:block;width:100%;text-align:left;border-radius:6px;margin-top:8px;overflow-wrap:anywhere}
+.topic span{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
+.post{border-top:1px solid var(--line);padding:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.tag{font-weight:700;color:var(--leaf)}
+.link{border:0;padding:0;font-size:.8rem;text-decoration:underline;color:var(--muted)}
+.cta{display:inline-block;background:var(--leaf);color:var(--on);font-weight:700;border-radius:20px;padding:10px 20px;text-decoration:none}
+</style>
+
+<style>body{margin:0}img{max-width:100%}</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <img class="logo" src="emblem.jpg" alt="Eden Civilization emblem">
+ <h1>Eden Civilization</h1>
+ <p><strong>Earth is a trust, so be responsible.</strong></p>
+ <p>A different path of living, development and technology, rooted in stewardship and advanced ecology. It seeks to balance human profit with the well-being of the Earth. It starts in China and looks far beyond it.</p>
+ <button class="primary" id="jump">Join the debate</button>
+</header>
+
+<section><img class="wide" src="biomimicry.jpg" alt="Concept art of a green city with designs learned from nature"><p class="small">Concept art: a vision, not a built project.</p></section>
+
+<section>
+ <h2>What we explore</h2>
+ <div class="pillars">
+  <div><h3>Biomimicry</h3><p>What can birds, whales, termites and lotus leaves teach our engineers?</p></div>
+  <div><h3>Clean energy</h3><p>Power from sun, wind and water that restores more than it takes.</p></div>
+  <div><h3>Living cities</h3><p>Green habitats on land, in deserts and in the ocean.</p></div>
+  <div><h3>Moral dialogue</h3><p>What do we owe the Earth, each other and those not yet born?</p></div>
+ </div>
+</section>
+
+<section id="forum">
+ <h2>The debate hall</h2>
+ <p>Bring an idea. Disagree with respect. Say what would change your mind.</p>
+ <div class="pillars">
+  <div><h3>Technology</h3><p>Should every new machine copy a design from nature?</p></div>
+  <div><h3>Morality</h3><p>Do future generations have rights today?</p></div>
+  <div><h3>Economy</h3><p>Can a business profit while giving back to the Earth?</p></div>
+ </div>
+ <p><a class="cta" id="debate" href="https://github.com">Open the debates on GitHub</a></p>
+ <p class="small">You need a free GitHub account to post.</p>
+</section>
+
+<section>
+ <h2>Glimpses of the vision</h2>
+ <div class="gallery">
+  <figure><img class="wide" src="ocean.jpg" alt="Concept art of an ocean city"><figcaption>Concept: life in harmony with the seas</figcaption></figure>
+  <figure><img class="wide" src="energy.jpg" alt="Concept art of clean energy sources"><figcaption>Concept: clean energy (figures are illustrative)</figcaption></figure>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>The founder</h2>
+ <div class="gallery">
+  <img class="wide" src="earth.jpg" alt="Malak Taki Eddin holding a glowing globe">
+  <p><strong>Malak Taki Eddin</strong>, eco-scientist based in Nanchang, China, is building Eden Civilization and inviting creative minds to question it, test it and improve it.</p>
+ </div>
+</section>
+</div>
+
+<script>
+document.getElementById("jump").onclick=()=>document.getElementById("forum").scrollIntoView({behavior:"smooth"});
+const host=location.hostname;
+if(host.endsWith(".github.io")){
+ const user=host.split(".")[0], repo=location.pathname.split("/")[1];
+ document.getElementById("debate").href="https://github.com/"+user+"/"+(repo&&!repo.endsWith(".html")?repo:host)+"/discussions";
+}
+</script>
+</body>
+</html>
